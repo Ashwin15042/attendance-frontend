@@ -1,41 +1,41 @@
-import React from 'react';
-import { 
-  AppBar as MuiAppBar, 
-  Toolbar, 
-  Typography, 
-  IconButton, 
+import React from "react";
+import {
+  AppBar as MuiAppBar,
+  Toolbar,
+  Typography,
+  IconButton,
   Box,
   Avatar,
   Menu,
-  MenuItem
-} from '@mui/material';
-import { styled } from '@mui/material/styles';
-import { DRAWER_WIDTH } from '../Utilis/Constants';
+  MenuItem,
+} from "@mui/material";
+import { styled } from "@mui/material/styles";
+import { DRAWER_WIDTH } from "../Utilis/Constants";
 
 const StyledAppBar = styled(MuiAppBar, {
-  shouldForwardProp: (prop) => prop !== 'open',
+  shouldForwardProp: (prop) => prop !== "open",
 })(({ theme, open }) => ({
-  backgroundColor: '#0052CC',
-  boxShadow: '0 2px 4px rgba(163, 68, 68, 0.1)',
-  borderBottom: '1px solid #DFE1E6',
+  backgroundColor: "#0052CC",
+  boxShadow: "0 2px 4px rgba(163, 68, 68, 0.1)",
+  borderBottom: "1px solid #DFE1E6",
   zIndex: theme.zIndex.drawer + 1,
-  transition: theme.transitions.create(['width', 'margin'], {
+  transition: theme.transitions.create(["width", "margin"], {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen,
   }),
   ...(open && {
     marginLeft: DRAWER_WIDTH,
     width: `calc(100% - ${DRAWER_WIDTH}px)`,
-    transition: theme.transitions.create(['width', 'margin'], {
+    transition: theme.transitions.create(["width", "margin"], {
       easing: theme.transitions.easing.sharp,
       duration: theme.transitions.duration.enteringScreen,
     }),
   }),
 }));
 
-const MenuIcon = () => <span style={{ fontSize: '24px' }}></span>;
-const NotificationsIcon = () => <span style={{ fontSize: '24px' }}></span>;
-const SettingsIcon = () => <span style={{ fontSize: '24px' }}></span>;
+const MenuIcon = () => <span style={{ fontSize: "24px" }}></span>;
+const NotificationsIcon = () => <span style={{ fontSize: "24px" }}></span>;
+const SettingsIcon = () => <span style={{ fontSize: "24px" }}></span>;
 
 export default function AppBar({ open, onDrawerToggle }) {
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -57,14 +57,12 @@ export default function AppBar({ open, onDrawerToggle }) {
             aria-label="open drawer"
             onClick={onDrawerToggle}
             edge="start"
-            sx={{ mr: 2, ...(open && { display: 'none' }) }}
+            sx={{ mr: 2, ...(open && { display: "none" }) }}
           >
             <MenuIcon />
           </IconButton>
-          
-          
 
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <IconButton color="inherit">
               <NotificationsIcon />
             </IconButton>
@@ -72,18 +70,17 @@ export default function AppBar({ open, onDrawerToggle }) {
               <SettingsIcon />
             </IconButton>
             <IconButton onClick={handleProfileMenuOpen}>
-              <Avatar 
-                sx={{ 
-                  width: 32, 
-                  height: 32, 
-                  bgcolor: '#36B37E',
-                  fontSize: '14px',
-                  fontWeight: 600 
+              <Avatar
+                sx={{
+                  width: 32,
+                  height: 32,
+                  bgcolor: "#36B37E",
+                  fontSize: "14px",
+                  fontWeight: 600,
                 }}
-              >
-                
-              </Avatar>
+              ></Avatar>
             </IconButton>
+            <IconButton>Logout</IconButton>
           </Box>
         </Toolbar>
       </StyledAppBar>
@@ -96,27 +93,26 @@ export default function AppBar({ open, onDrawerToggle }) {
         PaperProps={{
           elevation: 3,
           sx: {
-            overflow: 'visible',
-            filter: 'drop-shadow(0px 2px 8px rgba(0,0,0,0.32))',
+            overflow: "visible",
+            filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
             mt: 1.5,
-            '&:before': {
+            "&:before": {
               content: '""',
-              display: 'block',
-              position: 'absolute',
+              display: "block",
+              position: "absolute",
               top: 0,
               right: 14,
               width: 10,
               height: 10,
-              bgcolor: 'background.paper',
-              transform: 'translateY(-50%) rotate(45deg)',
+              bgcolor: "background.paper",
+              transform: "translateY(-50%) rotate(45deg)",
               zIndex: 0,
             },
           },
         }}
-        transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-        anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+        transformOrigin={{ horizontal: "right", vertical: "top" }}
+        anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
       >
-        
         <MenuItem onClick={handleMenuClose}>Settings</MenuItem>
         <MenuItem onClick={handleMenuClose}>Logout</MenuItem>
       </Menu>

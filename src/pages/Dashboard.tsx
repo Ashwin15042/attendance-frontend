@@ -1,79 +1,53 @@
-import React from 'react';
-import { Box, Grid, Alert, AlertTitle } from '@mui/material';
-import { useAttendance } from '../components/Context/AttendanceContext';
-import FileUpload from '../components/common/fileUpload';
-import MetricCard from '../components/common/EmployeeAvatar';
+import React, { useEffect, useState } from "react";
+import { useAuth0 } from "@auth0/auth0-react";
+import axios from "axios";
+import { verifyAuth0Token } from "../api";
 
-export default function Dashboard() {
-  const { attendanceData, groupedData, isLoading } = useAttendance();
+const Dashboard = () => {
+  const { getAccessTokenSilently, getIdTokenClaims, user, isAuthenticated } =
+    useAuth0();
+  const [token, setToken] = useState("");
+  const [djangoToken, setDjangoToken] = useState("");
 
-  const stats = React.useMemo(() => {
-    const employees = Object.values(groupedData);
-    const totalEmployees = employees.length;
-    const totalRecords = attendanceData.length;
-    const avgAttendanceRate =
-      totalEmployees > 0
-        ? Math.round(
-            employees.reduce((sum, emp) => sum + emp.summary.attendanceRate, 0) / totalEmployees
-          )
-        : 0;
-    const avgWorkHours =
-      totalEmployees > 0
-        ? Math.round(
-            (employees.reduce((sum, emp) => sum + emp.summary.avgWorkHours, 0) / totalEmployees) * 100
-          ) / 100
-        : 0;
+  useEffect(() => {
+    const fetchToken = async () => {
+      try {
+        const accessToken = await getAccessTokenSilently({
+          authorizationParams: {
+            audience: "https://dev-poqy4spjbjwnqvdy.us.auth0.com/api/v2/",
+          },
+        });
 
-    return { totalEmployees, totalRecords, avgAttendanceRate, avgWorkHours };
-  }, [groupedData, attendanceData]);
+        console.log("✅ Auth0 Access Token:", accessToken);
+        setToken(accessToken);
+
+        const claims = await getIdTokenClaims();
+        console.log("User Email:", claims?.email);
+
+        const res = await verifyAuth0Token(accessToken);
+
+        if (res.auth_token) {
+          localStorage.setItem("authToken", res.auth_token);
+          setDjangoToken(res.auth_token);
+          console.log("Django Token Saved:", res.auth_token);
+        } else {
+          console.warn("No django token returned.");
+        }
+      } catch (err) {
+        console.error("Error during Auth flow:", err);
+      }
+    };
+
+    if (isAuthenticated) fetchToken();
+  }, [isAuthenticated, getAccessTokenSilently, getIdTokenClaims]);
 
   return (
-    <Box>
-      <FileUpload />
-
-      {stats.totalEmployees > 0 && (
-        <>
-          <Alert severity="success" sx={{ mb: 3 }}>
-            <AlertTitle>Import Successful</AlertTitle>
-            Successfully processed {stats.totalRecords} records for {stats.totalEmployees} employees
-          </Alert>
-
-          {/* <Grid container spacing={3}>
-            <Grid item xs={12} sm={6} md={3}>
-              <MetricCard
-                title="Total Employees"
-                value={stats.totalEmployees}
-                icon=""
-                color="primary"
-              />
-            </Grid>
-            <Grid item xs={12} sm={6} md={3}>
-              <MetricCard
-                title="Total Records"
-                value={stats.totalRecords}
-                icon=""
-                color="info"
-              />
-            </Grid>
-            <Grid item xs={12} sm={6} md={3}>
-              <MetricCard
-                title="Avg Attendance"
-                value={`${stats.avgAttendanceRate}%`}
-                icon=""
-                color="success"
-              />
-            </Grid>
-            <Grid item xs={12} sm={6} md={3}>
-              <MetricCard
-                title="Avg Work Hours"
-                value={`${stats.avgWorkHours}h`}
-                icon=""
-                color="warning"
-              />
-            </Grid>
-          </Grid> */}
-        </>
-      )}
-    </Box>
+    <div>
+      <h1>Hello, {user?.name}</h1>
+      {/* <p>Auth0 Token: {token ? "✅ Received" : "⏳ Fetching..."}</p>
+      <p>Django Token: {djangoToken ? djangoToken : "⏳ Generating..."}</p> */}
+    </div>
   );
-}
+};
+
+export default Dashboard;

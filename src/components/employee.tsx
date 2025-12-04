@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   Card,
   CardContent,
@@ -7,16 +7,15 @@ import {
   Avatar,
   Grid,
   Paper,
-} from '@mui/material';
-import { alpha } from '@mui/material/styles';
-import { useAttendance } from '../components/Context/AttendanceContext';
-import MetricCard from '../components/common/Metriccard';
-import { formatHoursMinutes } from '../components/Utilis/attendanceutilis';
-import EmployeeRecordsTable from './Employee/EmployeeRecordsTable';
+} from "@mui/material";
+import { alpha } from "@mui/material/styles";
+import { useAttendance } from "../components/Context/AttendanceContext";
+import MetricCard from "../components/common/Metriccard";
+import { formatHoursMinutes } from "../components/Utilis/attendanceutilis";
+import EmployeeRecordsTable from "./Employee/EmployeeRecordsTable";
 
-const PersonIcon = () => <span style={{ fontSize: '48px' }}>👤</span>;
+const PersonIcon = () => <span style={{ fontSize: "48px" }}>👤</span>;
 
-// ✅ Move this OUTSIDE the component
 export const getWorkingDaysInMonth = (year, month) => {
   let workingDays = 0;
   const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -38,9 +37,13 @@ export default function EmployeeDetails() {
     return (
       <Card variant="outlined">
         <CardContent sx={{ p: 6 }}>
-          <Box sx={{ textAlign: 'center', py: 8, color: 'text.secondary' }}>
+          <Box sx={{ textAlign: "center", py: 8, color: "text.secondary" }}>
             <PersonIcon />
-            <Typography variant="h5" gutterBottom sx={{ mt: 2, color: '#5E6C84' }}>
+            <Typography
+              variant="h5"
+              gutterBottom
+              sx={{ mt: 2, color: "#5E6C84" }}
+            >
               Select an Employee
             </Typography>
             <Typography variant="body1">
@@ -59,16 +62,15 @@ export default function EmployeeDetails() {
   return (
     <Card variant="outlined">
       <CardContent sx={{ p: 3 }}>
-        {/* Employee Profile Header */}
         <Box
           sx={{
-            display: 'flex',
-            alignItems: 'center',
+            display: "flex",
+            alignItems: "center",
             mb: 3,
             p: 3,
-            bgcolor: alpha('#0052CC', 0.05),
-            borderRadius: '8px',
-            border: '1px solid #DFE1E6',
+            bgcolor: alpha("#0052CC", 0.05),
+            borderRadius: "8px",
+            border: "1px solid #DFE1E6",
           }}
         >
           <Box sx={{ mr: 3 }}>
@@ -76,20 +78,24 @@ export default function EmployeeDetails() {
               sx={{
                 width: 64,
                 height: 64,
-                fontSize: '24px',
+                fontSize: "24px",
                 fontWeight: 700,
-                bgcolor: '#0052CC',
+                bgcolor: "#0052CC",
               }}
             >
               {employee.employeeName
-                .split(' ')
+                .split(" ")
                 .map((n) => n[0])
-                .join('')
+                .join("")
                 .substring(0, 2)}
             </Avatar>
           </Box>
           <Box sx={{ flexGrow: 1 }}>
-            <Typography variant="h4" gutterBottom sx={{ fontWeight: 700, color: '#172B4D' }}>
+            <Typography
+              variant="h4"
+              gutterBottom
+              sx={{ fontWeight: 700, color: "#172B4D" }}
+            >
               {employee.employeeName}
             </Typography>
             <Typography variant="body1" color="text.secondary" gutterBottom>
@@ -101,13 +107,20 @@ export default function EmployeeDetails() {
           </Box>
         </Box>
 
-        {/* Key Metrics Grid */}
         <Grid container spacing={2} sx={{ mb: 4 }}>
           <Grid item xs={6} md={3}>
-            <MetricCard title="Present Days" value={summary.presentDays} color="success" />
+            <MetricCard
+              title="Present Days"
+              value={summary.presentDays}
+              color="success"
+            />
           </Grid>
           <Grid item xs={6} md={3}>
-            <MetricCard title="Absent Days" value={summary.absentDays} color="error" />
+            <MetricCard
+              title="Absent Days"
+              value={summary.absentDays}
+              color="error"
+            />
           </Grid>
           <Grid item xs={6} md={3}>
             <MetricCard
@@ -117,14 +130,17 @@ export default function EmployeeDetails() {
             />
           </Grid>
           <Grid item xs={6} md={3}>
-            <MetricCard title="Half Days" value={summary.halfDays} color="warning" />
+            <MetricCard
+              title="Half Days"
+              value={summary.halfDays}
+              color="warning"
+            />
           </Grid>
         </Grid>
 
-        {/* Additional Metrics */}
         <Grid container spacing={2} sx={{ mb: 4 }}>
           <Grid item xs={6} md={4}>
-            <Paper sx={{ p: 2, textAlign: 'center', bgcolor: '#F8F9FA' }}>
+            <Paper sx={{ p: 2, textAlign: "center", bgcolor: "#F8F9FA" }}>
               <Typography variant="h6" color="primary" sx={{ fontWeight: 600 }}>
                 {summary.attendanceRate}%
               </Typography>
@@ -134,8 +150,12 @@ export default function EmployeeDetails() {
             </Paper>
           </Grid>
           <Grid item xs={6} md={4}>
-            <Paper sx={{ p: 2, textAlign: 'center', bgcolor: '#F8F9FA' }}>
-              <Typography variant="h6" color="warning.main" sx={{ fontWeight: 600 }}>
+            <Paper sx={{ p: 2, textAlign: "center", bgcolor: "#F8F9FA" }}>
+              <Typography
+                variant="h6"
+                color="warning.main"
+                sx={{ fontWeight: 600 }}
+              >
                 {Math.round(summary.avgLateMinutes)} min
               </Typography>
               <Typography variant="body2" color="text.secondary">
@@ -144,8 +164,12 @@ export default function EmployeeDetails() {
             </Paper>
           </Grid>
           <Grid item xs={6} md={4}>
-            <Paper sx={{ p: 2, textAlign: 'center', bgcolor: '#F8F9FA' }}>
-              <Typography variant="h6" color="info.main" sx={{ fontWeight: 600 }}>
+            <Paper sx={{ p: 2, textAlign: "center", bgcolor: "#F8F9FA" }}>
+              <Typography
+                variant="h6"
+                color="info.main"
+                sx={{ fontWeight: 600 }}
+              >
                 {summary.avgWorkHours} h
               </Typography>
               <Typography variant="body2" color="text.secondary">
@@ -155,7 +179,6 @@ export default function EmployeeDetails() {
           </Grid>
         </Grid>
 
-        {/* You can render EmployeeRecordsTable here if needed */}
         <EmployeeRecordsTable records={employee.records} />
       </CardContent>
     </Card>

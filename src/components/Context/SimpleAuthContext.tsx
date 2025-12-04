@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect } from "react";
 
 const SimpleAuthContext = createContext();
 
@@ -7,14 +7,13 @@ export function SimpleAuthProvider({ children }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Check if user is already logged in
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    const username = localStorage.getItem('username');
-    
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    const username = localStorage.getItem("username");
+
     if (isLoggedIn && username) {
       setUser({
         username,
-        name: 'Administrator',
+        name: "Administrator",
       });
     }
     setIsLoading(false);
@@ -25,8 +24,8 @@ export function SimpleAuthProvider({ children }) {
   };
 
   const logout = () => {
-    localStorage.removeItem('isLoggedIn');
-    localStorage.removeItem('username');
+    localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("username");
     setUser(null);
   };
 
@@ -40,7 +39,7 @@ export function SimpleAuthProvider({ children }) {
 export function useSimpleAuth() {
   const context = useContext(SimpleAuthContext);
   if (!context) {
-    throw new Error('useSimpleAuth must be used within a SimpleAuthProvider');
+    throw new Error("useSimpleAuth must be used within a SimpleAuthProvider");
   }
   return context;
 }
